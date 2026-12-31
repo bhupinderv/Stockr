@@ -53,7 +53,7 @@ export function candleChart(bars) {
     index = Math.max(0, Math.min(bars.length - 1, i));
     const b = bars[index];
     readout.replaceChildren(h('b', {}, clock(b.minute)),
-      ` Open ${price(b.o)} · High ${price(b.h)} · Low ${price(b.l)} · Close ${price(b.c)}`);
+      ` 5-min open ${price(b.o)} · High ${price(b.h)} · Low ${price(b.l)} · Close ${price(b.c)}`);
     cursor.setAttribute('x1', x(b.minute));
     cursor.setAttribute('x2', x(b.minute));
     cursor.setAttribute('visibility', mark ? 'visible' : 'hidden');

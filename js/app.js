@@ -252,6 +252,8 @@ function openDetail(key) {
     h('div', { class: 'top' }, h('div', {}, h('h2', { id: 'detail-title' }, r.symbol), h('p', { class: 'muted' }, r.name)),
       h('button', { type: 'button', onclick: () => detail.close() }, 'Close')),
     h('p', { class: 'big' }, rupees(r.quote.price), ' ', h('span', { class: 'muted' }, changeText(r) ? `${changeText(r)} since previous close` : '')),
+    // Normally 09:15. Later only if nothing traded in the first five minutes, so the time is always shown.
+    r.today.length ? h('p', { class: 'day-open' }, 'Day open ', h('b', {}, rupees(r.today[0].o)), ` at ${clock(r.today[0].minute)}`) : null,
     state.sample ? h('p', { class: 'muted' }, 'Sample data, not a real company.') : null,
     r.today.length ? candleChart(r.today) : null,
     h('h3', {}, 'Buying and selling'),
